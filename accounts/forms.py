@@ -66,3 +66,41 @@ class StudioLoginForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['password'].widget.attrs['placeholder'] = 'Password'
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = (
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'bio',
+            'membership_started',
+        )
+        labels = {
+            'membership_started': 'Member since',
+        }
+        widgets = {
+            'bio': forms.Textarea(attrs={'rows': 4, 'placeholder': 'What do you make?'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].disabled = True
+        self.fields['username'].help_text = 'The username stays as it was when you joined.'
+        self.fields['membership_started'].disabled = True
+        self.fields['first_name'].required = True
+        self.fields['last_name'].required = True
+        self.fields['email'].required = True
+        self.fields['phone'].widget.attrs['placeholder'] = '+359...'
+        self.fields['email'].widget.attrs['placeholder'] = 'you@example.com'
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        taken = User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk)
+        if taken.exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email

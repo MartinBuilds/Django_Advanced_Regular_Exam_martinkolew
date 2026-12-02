@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ glaze.name }}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ glaze.name }}</h1>
+    <p>{{ glaze.color }} · {{ glaze.get_finish_display }}{% if glaze.food_safe %} · Food safe{% endif %}</p>
+    <p class="mb-0">{{ glaze.description|linebreaksbr }}</p>
+  </section>
+{% endblock %}

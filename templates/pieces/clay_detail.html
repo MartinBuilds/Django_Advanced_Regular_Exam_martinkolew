@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ clay.name }}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ clay.name }}</h1>
+    <p>{{ clay.cone }}</p>
+    <p class="mb-0">{{ clay.description|linebreaksbr }}</p>
+  </section>
+{% endblock %}

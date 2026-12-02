@@ -4,6 +4,7 @@
   <section class="hero">
     <h1>Hearth</h1>
     <p class="lead">A membership studio for clay, kilns, and the pieces they hold.</p>
+    <p><a href="{% url 'about' %}">About</a> · <a href="{% url 'studio_list' %}">Studios</a> · <a href="{% url 'clay_list' %}">Clays</a> · <a href="{% url 'glaze_list' %}">Glazes</a></p>
     {% if user.is_authenticated %}
       <p>Signed in as {{ user.get_full_name|default:user.username }}.</p>
       <a class="btn btn-clay" href="{% url 'profile' %}">Your profile</a>

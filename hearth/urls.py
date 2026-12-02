@@ -9,6 +9,8 @@ urlpatterns = [
     path('', HomeView.as_view(), name='home'),
     path('admin/', admin.site.urls),
     path('', include('accounts.urls')),
+    path('', include('workshop.urls')),
+    path('', include('pieces.urls')),
 ]
 
 if settings.DEBUG:

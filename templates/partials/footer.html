@@ -3,6 +3,10 @@
     <span>Hearth, a members' kiln.</span>
     <nav class="d-flex flex-wrap gap-3">
       <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'studio_list' %}">Studios</a>
+      <a href="{% url 'clay_list' %}">Clays</a>
+      <a href="{% url 'glaze_list' %}">Glazes</a>
       {% if user.is_authenticated %}
         <a href="{% url 'profile' %}">Profile</a>
       {% else %}

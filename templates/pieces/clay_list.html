@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Clays{% endblock %}
+
+{% block content %}
+  <h1>Clays</h1>
+  <div class="row g-3">
+    {% for clay in clays %}
+      <div class="col-md-6">
+        <article class="catalog-card">
+          <h2 class="h4"><a href="{{ clay.get_absolute_url }}">{{ clay.name }}</a></h2>
+          <p class="mb-0">{{ clay.cone }}</p>
+        </article>
+      </div>
+    {% empty %}
+      <p>No clays yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

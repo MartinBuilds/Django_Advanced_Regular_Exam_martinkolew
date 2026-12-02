@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.urls import reverse
 
 from hearth.slugs import SluggedModel
 
@@ -21,6 +22,9 @@ class Studio(SluggedModel):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('studio_detail', kwargs={'slug': self.slug})
 
 
 class Equipment(models.Model):

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Studios{% endblock %}
+
+{% block content %}
+  <h1>Studios</h1>
+  <div class="row g-3">
+    {% for studio in studios %}
+      <div class="col-md-6">
+        <article class="catalog-card">
+          <h2 class="h4"><a href="{{ studio.get_absolute_url }}">{{ studio.name }}</a></h2>
+          <p class="mb-0">{{ studio.address }}</p>
+        </article>
+      </div>
+    {% empty %}
+      <p>No studios yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

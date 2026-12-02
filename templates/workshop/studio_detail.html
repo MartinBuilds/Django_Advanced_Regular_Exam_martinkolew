@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ studio.name }}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ studio.name }}</h1>
+    <p>{{ studio.address }}</p>
+    <p>{{ studio.description|linebreaksbr }}</p>
+    <h2 class="h4">Equipment</h2>
+    {% for tool in studio.equipment.all %}
+      <p class="mb-1">
+        {{ tool.name }} · {{ tool.get_kind_display }}
+        {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature }} °C{% endif %}
+        {% if not tool.is_active %} · Not in use{% endif %}
+      </p>
+    {% empty %}
+      <p class="mb-0">No equipment in this studio yet.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -48,12 +48,14 @@ a:hover { color: var(--clay); }
   color: #f6efe4;
 }
 
-.hero, .panel {
+.hero, .panel, .catalog-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  padding: 2rem;
 }
+
+.hero, .panel { padding: 2rem; }
+.catalog-card { padding: 1.25rem; height: 100%; }
 
 .btn-clay {
   background: var(--clay);

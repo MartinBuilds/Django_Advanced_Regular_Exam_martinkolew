@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.validators import FileExtensionValidator, MinLengthValidator
 from django.db import models
+from django.urls import reverse
 
 from hearth.slugs import SluggedModel
 from workshop.models import Studio
@@ -22,6 +23,9 @@ class ClayBody(SluggedModel):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('clay_detail', kwargs={'slug': self.slug})
 
 
 class Glaze(SluggedModel):
@@ -46,6 +50,9 @@ class Glaze(SluggedModel):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('glaze_detail', kwargs={'slug': self.slug})
 
 
 class PieceQuerySet(models.QuerySet):

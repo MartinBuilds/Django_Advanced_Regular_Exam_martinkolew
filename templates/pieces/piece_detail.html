@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ piece.title }}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ piece.title }}</h1>
+    {% if piece.photo %}
+      <img class="piece-photo mb-3" src="{{ piece.photo.url }}" alt="{{ piece.title }}">
+    {% endif %}
+    <p>{{ piece.clay.name }} · {{ piece.studio.name }}</p>
+    <p>
+      {% for glaze in piece.glazes.all %}
+        <a href="{{ glaze.get_absolute_url }}">{{ glaze.name }}</a>{% if not forloop.last %}, {% endif %}
+      {% empty %}
+        No glaze listed.
+      {% endfor %}
+    </p>
+    <p class="mb-0">{{ piece.notes|linebreaksbr }}</p>
+  </section>
+{% endblock %}

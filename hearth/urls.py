@@ -11,6 +11,7 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('workshop.urls')),
     path('', include('pieces.urls')),
+    path('', include('firings.urls')),
 ]
 
 if settings.DEBUG:

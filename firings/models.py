@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.urls import reverse
 
 from pieces.models import Piece
 from workshop.models import Equipment
@@ -47,6 +48,9 @@ class Firing(models.Model):
 
     def __str__(self):
         return f'{self.kiln.name} on {self.scheduled_for:%d %b %Y %H:%M}'
+
+    def get_absolute_url(self):
+        return reverse('firing_detail', kwargs={'pk': self.pk})
 
     def clean(self):
         super().clean()

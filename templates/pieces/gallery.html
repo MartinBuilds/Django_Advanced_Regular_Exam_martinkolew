@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+  <h1>Gallery</h1>
+  <div class="row g-3">
+    {% for piece in pieces %}
+      <div class="col-md-6 col-lg-4">
+        <article class="catalog-card">
+          {% if piece.photo %}
+            <img class="piece-photo mb-3" src="{{ piece.photo.url }}" alt="{{ piece.title }}">
+          {% endif %}
+          <h2 class="h4"><a href="{{ piece.get_absolute_url }}">{{ piece.title }}</a></h2>
+          <p class="mb-0">{{ piece.clay.name }} · {{ piece.studio.name }}</p>
+        </article>
+      </div>
+    {% empty %}
+      <p>No published pieces yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

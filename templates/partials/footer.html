@@ -7,6 +7,8 @@
       <a href="{% url 'studio_list' %}">Studios</a>
       <a href="{% url 'clay_list' %}">Clays</a>
       <a href="{% url 'glaze_list' %}">Glazes</a>
+      <a href="{% url 'gallery' %}">Gallery</a>
+      <a href="{% url 'firing_list' %}">Schedule</a>
       {% if user.is_authenticated %}
         <a href="{% url 'profile' %}">Profile</a>
       {% else %}

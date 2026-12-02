@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ firing.kiln.name }}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{{ firing.kiln.name }}</h1>
+    <p>{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature }} °C · {{ firing.get_status_display }}</p>
+    <p>Lead: {{ firing.lead.get_full_name|default:firing.lead.username }}</p>
+    <p>{{ firing.notes|linebreaksbr }}</p>
+    <h2 class="h4">Booked pieces</h2>
+    {% for booking in firing.bookings.all %}
+      <p class="mb-1">
+        {% if booking.piece.status == 'published' %}
+          <a href="{{ booking.piece.get_absolute_url }}">{{ booking.piece.title }}</a>
+        {% else %}
+          Private piece
+        {% endif %}
+      </p>
+    {% empty %}
+      <p class="mb-0">Nothing booked yet.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

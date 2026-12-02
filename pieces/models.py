@@ -100,5 +100,8 @@ class Piece(SluggedModel):
     def slug_source(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse('piece_detail', kwargs={'slug': self.slug})
+
     def can_edit(self, user):
         return user.is_authenticated and user.id == self.owner_id

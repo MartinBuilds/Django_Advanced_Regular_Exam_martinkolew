@@ -1,0 +1,17 @@
+<footer class="site-footer py-4">
+  <div class="container d-flex flex-wrap gap-3 justify-content-between">
+    <span>Hearth, a members' kiln.</span>
+    <nav class="d-flex flex-wrap gap-3">
+      <a href="{% url 'home' %}">Home</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">Profile</a>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+      {% if user.is_staff %}
+        <a href="{% url 'admin:index' %}">Desk</a>
+      {% endif %}
+    </nav>
+  </div>
+</footer>

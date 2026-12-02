@@ -3,12 +3,13 @@
 {% block title %}Profile{% endblock %}
 
 {% block content %}
-  <h1>{{ profile.get_full_name|default:profile.username }}</h1>
-  <p>Username: {{ profile.username }}</p>
-  <p>Email: {{ profile.email|default:"—" }}</p>
-  <p>Phone: {{ profile.phone|default:"—" }}</p>
-  <p>Member since: {{ profile.membership_started|date:"j M Y"|default:"—" }}</p>
-  <p>{{ profile.bio|linebreaksbr }}</p>
-  <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>
-  <p><a href="{% url 'home' %}">Home</a></p>
+  <section class="panel">
+    <h1>{{ profile.get_full_name|default:profile.username }}</h1>
+    <p>Username: {{ profile.username }}</p>
+    <p>Email: {{ profile.email|default:"—" }}</p>
+    <p>Phone: {{ profile.phone|default:"—" }}</p>
+    <p>Member since: {{ profile.membership_started|date:"j M Y"|default:"—" }}</p>
+    <p>{{ profile.bio|linebreaksbr }}</p>
+    <a class="btn btn-clay" href="{% url 'profile_edit' %}">Edit profile</a>
+  </section>
 {% endblock %}

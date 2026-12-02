@@ -1,16 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Hearth</h1>
-  {% if user.is_authenticated %}
-    <p>Signed in as {{ user.get_full_name|default:user.username }}.</p>
-    <p><a href="{% url 'profile' %}">Profile</a></p>
-    <form method="post" action="{% url 'logout' %}">
-      {% csrf_token %}
-      <button type="submit">Log out</button>
-    </form>
-  {% else %}
-    <p><a href="{% url 'login' %}">Log in</a></p>
-    <p><a href="{% url 'register' %}">Register</a></p>
-  {% endif %}
+  <section class="hero">
+    <h1>Hearth</h1>
+    <p class="lead">A membership studio for clay, kilns, and the pieces they hold.</p>
+    {% if user.is_authenticated %}
+      <p>Signed in as {{ user.get_full_name|default:user.username }}.</p>
+      <a class="btn btn-clay" href="{% url 'profile' %}">Your profile</a>
+    {% else %}
+      <a class="btn btn-clay" href="{% url 'register' %}">Join the studio</a>
+      <a class="btn btn-outline-secondary ms-2" href="{% url 'login' %}">Log in</a>
+    {% endif %}
+  </section>
 {% endblock %}

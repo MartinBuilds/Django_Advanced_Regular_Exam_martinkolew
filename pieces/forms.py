@@ -1,7 +1,7 @@
 from django import forms
 
 from hearth.forms import HearthFormMixin
-from pieces.models import Piece
+from pieces.models import ClayBody, Glaze, Piece
 
 
 class PieceForm(HearthFormMixin, forms.ModelForm):
@@ -36,3 +36,51 @@ class PieceForm(HearthFormMixin, forms.ModelForm):
         if photo and getattr(photo, 'size', 0) > 2 * 1024 * 1024:
             raise forms.ValidationError('The photo must be 2 MB or smaller.')
         return photo
+
+
+class ClayForm(HearthFormMixin, forms.ModelForm):
+    placeholders = {
+        'name': 'Speckled stoneware',
+        'cone': 'Cone 6',
+    }
+
+    class Meta:
+        model = ClayBody
+        fields = ('name', 'cone', 'description')
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 4}),
+        }
+        help_texts = {
+            'cone': 'For example: cone 6.',
+        }
+        error_messages = {
+            'name': {'required': 'Give the clay a name.'},
+            'cone': {'required': 'Say which cone it fires to.'},
+            'description': {'required': 'Describe the clay.'},
+        }
+
+
+class GlazeForm(HearthFormMixin, forms.ModelForm):
+    placeholders = {
+        'name': 'Ash celadon',
+        'color': 'Pale green',
+    }
+
+    class Meta:
+        model = Glaze
+        fields = ('name', 'color', 'finish', 'food_safe', 'description')
+        labels = {
+            'food_safe': 'Food safe',
+        }
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 4}),
+        }
+        help_texts = {
+            'food_safe': 'Tick this only when the glaze is safe for eating and drinking.',
+        }
+        error_messages = {
+            'name': {'required': 'Give the glaze a name.'},
+            'color': {'required': 'Describe the colour.'},
+            'finish': {'required': 'Choose a finish.'},
+            'description': {'required': 'Describe the glaze.'},
+        }

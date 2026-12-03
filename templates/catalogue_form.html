@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Edit {{ object }}{% else %}{{ heading }}{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>{% if object %}Edit {{ object }}{% else %}{{ heading }}{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% include "partials/fields.html" %}
+      <button class="btn btn-clay" type="submit">Save</button>
+    </form>
+  </section>
+{% endblock %}

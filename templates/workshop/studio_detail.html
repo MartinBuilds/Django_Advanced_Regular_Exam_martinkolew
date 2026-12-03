@@ -7,12 +7,28 @@
     <h1>{{ studio.name }}</h1>
     <p>{{ studio.address }}</p>
     <p>{{ studio.description|linebreaksbr }}</p>
-    <h2 class="h4">Equipment</h2>
+    {% if user.is_authenticated and studio.created_by_id == user.id %}
+      <p>
+        <a href="{% url 'studio_update' studio.slug %}">Edit studio</a>
+        ·
+        <a href="{% url 'studio_delete' studio.slug %}">Delete studio</a>
+      </p>
+    {% endif %}
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="h4 mb-0">Equipment</h2>
+      {% if perms.workshop.add_equipment %}
+        <a href="{% url 'equipment_create' %}">Add a tool</a>
+      {% endif %}
+    </div>
     {% for tool in studio.equipment.all %}
       <p class="mb-1">
         {{ tool.name }} · {{ tool.get_kind_display }}
         {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature }} °C{% endif %}
         {% if not tool.is_active %} · Not in use{% endif %}
+        {% if user.is_authenticated and tool.added_by_id == user.id %}
+          · <a href="{% url 'equipment_update' tool.pk %}">Edit</a>
+          · <a href="{% url 'equipment_delete' tool.pk %}">Delete</a>
+        {% endif %}
       </p>
     {% empty %}
       <p class="mb-0">No equipment in this studio yet.</p>

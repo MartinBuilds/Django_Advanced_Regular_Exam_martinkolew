@@ -6,6 +6,10 @@
   <section class="panel">
     <h1>{{ glaze.name }}</h1>
     <p>{{ glaze.color }} · {{ glaze.get_finish_display }}{% if glaze.food_safe %} · Food safe{% endif %}</p>
-    <p class="mb-0">{{ glaze.description|linebreaksbr }}</p>
+    <p>{{ glaze.description|linebreaksbr }}</p>
+    {% if user.is_authenticated and glaze.created_by_id == user.id %}
+      <a class="btn btn-clay" href="{% url 'glaze_update' glaze.slug %}">Edit</a>
+      <a class="btn btn-outline-danger" href="{% url 'glaze_delete' glaze.slug %}">Delete</a>
+    {% endif %}
   </section>
 {% endblock %}

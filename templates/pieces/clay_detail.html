@@ -6,6 +6,10 @@
   <section class="panel">
     <h1>{{ clay.name }}</h1>
     <p>{{ clay.cone }}</p>
-    <p class="mb-0">{{ clay.description|linebreaksbr }}</p>
+    <p>{{ clay.description|linebreaksbr }}</p>
+    {% if user.is_authenticated and clay.created_by_id == user.id %}
+      <a class="btn btn-clay" href="{% url 'clay_update' clay.slug %}">Edit</a>
+      <a class="btn btn-outline-danger" href="{% url 'clay_delete' clay.slug %}">Delete</a>
+    {% endif %}
   </section>
 {% endblock %}

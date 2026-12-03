@@ -4,7 +4,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from accounts.mixins import OwnerRequiredMixin
-from pieces.forms import PieceForm
+from pieces.forms import ClayForm, GlazeForm, PieceForm
 from pieces.models import ClayBody, Glaze, Piece
 
 
@@ -79,6 +79,78 @@ class PieceUpdateView(OwnerRequiredMixin, UpdateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         messages.success(self.request, 'Piece saved.')
+        return super().form_valid(form)
+
+
+class ClayCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = ClayBody
+    form_class = ClayForm
+    template_name = 'catalogue_form.html'
+    permission_required = 'pieces.add_claybody'
+    extra_context = {'heading': 'New clay'}
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        messages.success(self.request, 'Clay saved.')
+        return super().form_valid(form)
+
+
+class ClayUpdateView(OwnerRequiredMixin, UpdateView):
+    model = ClayBody
+    form_class = ClayForm
+    template_name = 'catalogue_form.html'
+    owner_field = 'created_by'
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        messages.success(self.request, 'Clay saved.')
+        return super().form_valid(form)
+
+
+class ClayDeleteView(OwnerRequiredMixin, DeleteView):
+    model = ClayBody
+    template_name = 'catalogue_confirm_delete.html'
+    success_url = reverse_lazy('clay_list')
+    owner_field = 'created_by'
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Clay deleted.')
+        return super().form_valid(form)
+
+
+class GlazeCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = Glaze
+    form_class = GlazeForm
+    template_name = 'catalogue_form.html'
+    permission_required = 'pieces.add_glaze'
+    extra_context = {'heading': 'New glaze'}
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        messages.success(self.request, 'Glaze saved.')
+        return super().form_valid(form)
+
+
+class GlazeUpdateView(OwnerRequiredMixin, UpdateView):
+    model = Glaze
+    form_class = GlazeForm
+    template_name = 'catalogue_form.html'
+    owner_field = 'created_by'
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        messages.success(self.request, 'Glaze saved.')
+        return super().form_valid(form)
+
+
+class GlazeDeleteView(OwnerRequiredMixin, DeleteView):
+    model = Glaze
+    template_name = 'catalogue_confirm_delete.html'
+    success_url = reverse_lazy('glaze_list')
+    owner_field = 'created_by'
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Glaze deleted.')
         return super().form_valid(form)
 
 

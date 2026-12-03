@@ -63,6 +63,9 @@ class Equipment(models.Model):
     def __str__(self):
         return f'{self.name} ({self.get_kind_display()})'
 
+    def get_absolute_url(self):
+        return self.studio.get_absolute_url()
+
     def clean(self):
         super().clean()
         if self.kind == self.Kind.KILN and not self.max_temperature:

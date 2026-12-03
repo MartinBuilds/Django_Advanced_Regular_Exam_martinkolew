@@ -16,6 +16,10 @@
         No glaze listed.
       {% endfor %}
     </p>
-    <p class="mb-0">{{ piece.notes|linebreaksbr }}</p>
+    <p>{{ piece.notes|linebreaksbr }}</p>
+    {% if user.is_authenticated and piece.owner_id == user.id %}
+      <a class="btn btn-clay" href="{% url 'piece_update' piece.slug %}">Edit</a>
+      <a class="btn btn-outline-danger" href="{% url 'piece_delete' piece.slug %}">Delete</a>
+    {% endif %}
   </section>
 {% endblock %}

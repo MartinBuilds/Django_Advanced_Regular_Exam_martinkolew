@@ -1,5 +1,10 @@
-from django.views.generic import DetailView, ListView
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from accounts.mixins import OwnerRequiredMixin
+from pieces.forms import PieceForm
 from pieces.models import ClayBody, Glaze, Piece
 
 
@@ -40,4 +45,48 @@ class PieceDetailView(DetailView):
     context_object_name = 'piece'
 
     def get_queryset(self):
-        return Piece.objects.published().select_related('clay', 'studio', 'owner').prefetch_related('glazes')
+        pieces = Piece.objects.published()
+        if self.request.user.is_authenticated:
+            pieces = pieces | Piece.objects.filter(owner=self.request.user)
+        return pieces.distinct().select_related('clay', 'studio', 'owner').prefetch_related('glazes')
+
+
+class MyPiecesView(LoginRequiredMixin, ListView):
+    template_name = 'pieces/my_pieces.html'
+    context_object_name = 'pieces'
+
+    def get_queryset(self):
+        return Piece.objects.filter(owner=self.request.user).select_related('clay')
+
+
+class PieceCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = Piece
+    form_class = PieceForm
+    template_name = 'pieces/piece_form.html'
+    permission_required = 'pieces.add_piece'
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        messages.success(self.request, 'Piece saved as a draft.')
+        return super().form_valid(form)
+
+
+class PieceUpdateView(OwnerRequiredMixin, UpdateView):
+    model = Piece
+    form_class = PieceForm
+    template_name = 'pieces/piece_form.html'
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        messages.success(self.request, 'Piece saved.')
+        return super().form_valid(form)
+
+
+class PieceDeleteView(OwnerRequiredMixin, DeleteView):
+    model = Piece
+    template_name = 'pieces/piece_confirm_delete.html'
+    success_url = reverse_lazy('my_pieces')
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Piece deleted.')
+        return super().form_valid(form)

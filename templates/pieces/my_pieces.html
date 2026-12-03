@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}My pieces{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">My pieces</h1>
+    <a class="btn btn-clay" href="{% url 'piece_create' %}">New piece</a>
+  </div>
+  {% for piece in pieces %}
+    <article class="catalog-card mb-3">
+      <h2 class="h4"><a href="{{ piece.get_absolute_url }}">{{ piece.title }}</a></h2>
+      <p class="mb-2">{{ piece.get_status_display }} · {{ piece.clay.name }}</p>
+      <a href="{% url 'piece_update' piece.slug %}">Edit</a>
+      ·
+      <a href="{% url 'piece_delete' piece.slug %}">Delete</a>
+    </article>
+  {% empty %}
+    <p>You have not added a piece yet.</p>
+  {% endfor %}
+{% endblock %}

@@ -16,6 +16,7 @@
       </ul>
       <ul class="navbar-nav align-items-lg-center">
         {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'my_pieces' or request.resolver_match.url_name == 'piece_create' %}active{% endif %}" href="{% url 'my_pieces' %}">My pieces</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_edit' %}active{% endif %}" href="{% url 'profile' %}">Profile</a></li>
           <li class="nav-item">
             <form class="logout-form" method="post" action="{% url 'logout' %}">

@@ -12,7 +12,7 @@
         <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'studio_list' or request.resolver_match.url_name == 'studio_detail' %}active{% endif %}" href="{% url 'studio_list' %}">Studios</a></li>
         <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'clay_list' or request.resolver_match.url_name == 'clay_detail' %}active{% endif %}" href="{% url 'clay_list' %}">Clays</a></li>
         <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'glaze_list' or request.resolver_match.url_name == 'glaze_detail' %}active{% endif %}" href="{% url 'glaze_list' %}">Glazes</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'firing_list' or request.resolver_match.url_name == 'firing_detail' %}active{% endif %}" href="{% url 'firing_list' %}">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'firing_list' or request.resolver_match.url_name == 'firing_detail' or request.resolver_match.url_name == 'firing_create' or request.resolver_match.url_name == 'firing_update' or request.resolver_match.url_name == 'firing_delete' or request.resolver_match.url_name == 'booking_create' or request.resolver_match.url_name == 'booking_delete' %}active{% endif %}" href="{% url 'firing_list' %}">Schedule</a></li>
       </ul>
       <ul class="navbar-nav align-items-lg-center">
         {% if user.is_authenticated %}

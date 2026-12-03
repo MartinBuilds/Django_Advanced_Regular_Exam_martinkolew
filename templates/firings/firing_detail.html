@@ -8,13 +8,26 @@
     <p>{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature }} °C · {{ firing.get_status_display }}</p>
     <p>Lead: {{ firing.lead.get_full_name|default:firing.lead.username }}</p>
     <p>{{ firing.notes|linebreaksbr }}</p>
+    {% if user.is_authenticated and firing.lead_id == user.id %}
+      <p>
+        <a href="{% url 'firing_update' firing.pk %}">Edit firing</a>
+        ·
+        <a href="{% url 'firing_delete' firing.pk %}">Delete firing</a>
+      </p>
+    {% endif %}
+    {% if perms.firings.book_firing and firing.accepts_bookings %}
+      <p><a class="btn btn-clay" href="{% url 'booking_create' firing.pk %}">Book a piece</a></p>
+    {% endif %}
     <h2 class="h4">Booked pieces</h2>
     {% for booking in firing.bookings.all %}
       <p class="mb-1">
-        {% if booking.piece.status == 'published' %}
+        {% if booking.piece.status == 'published' or booking.piece.owner_id == user.id %}
           <a href="{{ booking.piece.get_absolute_url }}">{{ booking.piece.title }}</a>
         {% else %}
           Private piece
+        {% endif %}
+        {% if user.is_authenticated and booking.booked_by_id == user.id %}
+          · <a href="{% url 'booking_delete' firing.pk booking.pk %}">Remove</a>
         {% endif %}
       </p>
     {% empty %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Book a piece{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>Book a piece</h1>
+    <p>{{ firing.kiln.name }} · {{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature }} °C</p>
+    <form method="post">
+      {% csrf_token %}
+      {% include "partials/fields.html" %}
+      <button class="btn btn-clay" type="submit">Book</button>
+      <a class="btn btn-outline-secondary" href="{{ firing.get_absolute_url }}">Back</a>
+    </form>
+  </section>
+{% endblock %}

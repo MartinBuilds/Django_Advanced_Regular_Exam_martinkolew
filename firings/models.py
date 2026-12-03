@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 
 from pieces.models import Piece
 from workshop.models import Equipment
@@ -52,6 +53,9 @@ class Firing(models.Model):
     def get_absolute_url(self):
         return reverse('firing_detail', kwargs={'pk': self.pk})
 
+    def accepts_bookings(self):
+        return self.status == self.Status.OPEN and self.scheduled_for > timezone.now()
+
     def clean(self):
         super().clean()
         errors = {}
@@ -89,3 +93,6 @@ class FiringBooking(models.Model):
 
     def __str__(self):
         return f'{self.piece} in {self.firing}'
+
+    def get_absolute_url(self):
+        return self.firing.get_absolute_url()

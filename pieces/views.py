@@ -4,14 +4,19 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from accounts.mixins import OwnerRequiredMixin
-from pieces.forms import ClayForm, GlazeForm, PieceForm
+from hearth.lists import FilteredListMixin
+from pieces.forms import ClayFilterForm, ClayForm, GalleryFilterForm, GlazeFilterForm, GlazeForm, PieceForm
 from pieces.models import ClayBody, Glaze, Piece
 
 
-class ClayListView(ListView):
+class ClayListView(FilteredListMixin, ListView):
     model = ClayBody
     template_name = 'pieces/clay_list.html'
     context_object_name = 'clays'
+    filter_form_class = ClayFilterForm
+
+    def get_queryset(self):
+        return self.apply_filter(super().get_queryset())
 
 
 class ClayDetailView(DetailView):
@@ -20,10 +25,14 @@ class ClayDetailView(DetailView):
     context_object_name = 'clay'
 
 
-class GlazeListView(ListView):
+class GlazeListView(FilteredListMixin, ListView):
     model = Glaze
     template_name = 'pieces/glaze_list.html'
     context_object_name = 'glazes'
+    filter_form_class = GlazeFilterForm
+
+    def get_queryset(self):
+        return self.apply_filter(super().get_queryset())
 
 
 class GlazeDetailView(DetailView):
@@ -32,12 +41,14 @@ class GlazeDetailView(DetailView):
     context_object_name = 'glaze'
 
 
-class GalleryView(ListView):
+class GalleryView(FilteredListMixin, ListView):
     template_name = 'pieces/gallery.html'
     context_object_name = 'pieces'
+    filter_form_class = GalleryFilterForm
 
     def get_queryset(self):
-        return Piece.objects.published().select_related('clay', 'studio').prefetch_related('glazes')
+        pieces = Piece.objects.published().select_related('clay', 'studio').prefetch_related('glazes')
+        return self.apply_filter(pieces)
 
 
 class PieceDetailView(DetailView):

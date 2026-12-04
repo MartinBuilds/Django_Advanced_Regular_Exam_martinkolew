@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
 from accounts.mixins import OwnerRequiredMixin
-from workshop.forms import EquipmentForm, StudioForm
+from hearth.lists import FilteredListMixin
+from workshop.forms import EquipmentForm, StudioFilterForm, StudioForm
 from workshop.models import Equipment, Studio
 
 
@@ -12,10 +13,14 @@ class AboutView(TemplateView):
     template_name = 'workshop/about.html'
 
 
-class StudioListView(ListView):
+class StudioListView(FilteredListMixin, ListView):
     model = Studio
     template_name = 'workshop/studio_list.html'
     context_object_name = 'studios'
+    filter_form_class = StudioFilterForm
+
+    def get_queryset(self):
+        return self.apply_filter(super().get_queryset())
 
 
 class StudioDetailView(DetailView):
@@ -76,7 +81,10 @@ class EquipmentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateVie
         return super().form_valid(form)
 
     def get_success_url(self):
-        return self.object.studio.get_absolute_url()
+        tool = self.object
+        if tool is None:
+            return reverse('studio_list')
+        return tool.studio.get_absolute_url()
 
 
 class EquipmentUpdateView(OwnerRequiredMixin, UpdateView):

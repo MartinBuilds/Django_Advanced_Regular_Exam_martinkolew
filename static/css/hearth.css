@@ -97,3 +97,6 @@ main form select {
   padding-left: 0;
   margin-bottom: 0;
 }
+
+.filter-bar { padding: 1.25rem; }
+.filter-bar .form-label { font-size: .9rem; }

@@ -1,5 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 from django.utils import timezone
 
 from firings.models import Firing, FiringBooking
@@ -98,3 +99,38 @@ class BookingForm(HearthFormMixin, forms.ModelForm):
         if piece and self.firing.bookings.filter(piece=piece).exists():
             self.add_error('piece', 'This piece is already booked into this firing.')
         return cleaned
+
+
+class FiringFilterForm(HearthFormMixin, forms.Form):
+    placeholders = {'q': 'Gas kiln'}
+    q = forms.CharField(required=False, label='Search')
+    status = forms.ChoiceField(
+        required=False,
+        choices=[('', 'Any status'), *Firing.Status.choices],
+    )
+    kiln = forms.ModelChoiceField(
+        queryset=Equipment.objects.filter(kind=Equipment.Kind.KILN).order_by('name'),
+        required=False,
+        empty_label='Any kiln',
+    )
+    sort = forms.ChoiceField(
+        required=False,
+        label='Sort',
+        choices=[
+            ('', 'Soonest'),
+            ('hot', 'Hottest'),
+            ('cool', 'Coolest'),
+        ],
+    )
+
+    def filter(self, queryset):
+        data = self.cleaned_data
+        q = data.get('q')
+        if q:
+            queryset = queryset.filter(Q(kiln__name__icontains=q) | Q(notes__icontains=q))
+        if data.get('status'):
+            queryset = queryset.filter(status=data['status'])
+        if data.get('kiln'):
+            queryset = queryset.filter(kiln=data['kiln'])
+        sorts = {'': 'scheduled_for', 'hot': '-temperature', 'cool': 'temperature'}
+        return queryset.order_by(sorts[data.get('sort') or ''])

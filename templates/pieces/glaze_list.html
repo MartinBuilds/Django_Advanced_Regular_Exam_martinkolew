@@ -9,6 +9,7 @@
       <a class="btn btn-clay" href="{% url 'glaze_create' %}">New glaze</a>
     {% endif %}
   </div>
+  {% include "partials/filter_bar.html" %}
   <div class="row g-3">
     {% for glaze in glazes %}
       <div class="col-md-6">
@@ -18,7 +19,7 @@
         </article>
       </div>
     {% empty %}
-      <p>No glazes yet.</p>
+      <p>{% if filtered %}Nothing matches.{% else %}No glazes yet.{% endif %}</p>
     {% endfor %}
   </div>
 {% endblock %}

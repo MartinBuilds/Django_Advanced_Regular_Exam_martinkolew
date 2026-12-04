@@ -1,4 +1,5 @@
 from django import forms
+from django.db.models import Q
 
 from hearth.forms import HearthFormMixin
 from workshop.models import Equipment, Studio
@@ -64,3 +65,24 @@ class EquipmentForm(HearthFormMixin, forms.ModelForm):
             self.fields['added_by_display'].initial = person.get_full_name() or person.username
         else:
             self.fields.pop('added_by_display', None)
+
+
+class StudioFilterForm(HearthFormMixin, forms.Form):
+    placeholders = {'q': 'Riverside'}
+    q = forms.CharField(required=False, label='Search')
+    sort = forms.ChoiceField(
+        required=False,
+        label='Sort',
+        choices=[
+            ('', 'Name'),
+            ('newest', 'Newest'),
+        ],
+    )
+
+    def filter(self, queryset):
+        data = self.cleaned_data
+        q = data.get('q')
+        if q:
+            queryset = queryset.filter(Q(name__icontains=q) | Q(address__icontains=q))
+        sorts = {'': 'name', 'newest': '-created_at'}
+        return queryset.order_by(sorts[data.get('sort') or ''])

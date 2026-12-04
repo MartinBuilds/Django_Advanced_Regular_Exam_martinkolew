@@ -5,16 +5,19 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from accounts.mixins import OwnerRequiredMixin
-from firings.forms import BookingForm, FiringForm
+from firings.forms import BookingForm, FiringFilterForm, FiringForm
 from firings.models import Firing, FiringBooking
+from hearth.lists import FilteredListMixin
 
 
-class FiringListView(ListView):
+class FiringListView(FilteredListMixin, ListView):
     template_name = 'firings/firing_list.html'
     context_object_name = 'firings'
+    filter_form_class = FiringFilterForm
 
     def get_queryset(self):
-        return Firing.objects.select_related('kiln', 'lead')
+        firings = Firing.objects.select_related('kiln', 'lead')
+        return self.apply_filter(firings)
 
 
 class FiringDetailView(DetailView):

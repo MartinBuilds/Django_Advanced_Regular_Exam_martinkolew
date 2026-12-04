@@ -1,7 +1,9 @@
 from django import forms
+from django.db.models import Q
 
 from hearth.forms import HearthFormMixin
 from pieces.models import ClayBody, Glaze, Piece
+from workshop.models import Studio
 
 
 class PieceForm(HearthFormMixin, forms.ModelForm):
@@ -84,3 +86,102 @@ class GlazeForm(HearthFormMixin, forms.ModelForm):
             'finish': {'required': 'Choose a finish.'},
             'description': {'required': 'Describe the glaze.'},
         }
+
+
+class GalleryFilterForm(HearthFormMixin, forms.Form):
+    placeholders = {'q': 'Breakfast bowl'}
+    q = forms.CharField(required=False, label='Search')
+    clay = forms.ModelChoiceField(
+        queryset=ClayBody.objects.order_by('name'),
+        required=False,
+        empty_label='Any clay',
+    )
+    studio = forms.ModelChoiceField(
+        queryset=Studio.objects.order_by('name'),
+        required=False,
+        empty_label='Any studio',
+    )
+    sort = forms.ChoiceField(
+        required=False,
+        label='Sort',
+        choices=[
+            ('', 'Newest'),
+            ('title', 'Title'),
+            ('clay', 'Clay'),
+        ],
+    )
+
+    def filter(self, queryset):
+        data = self.cleaned_data
+        q = data.get('q')
+        if q:
+            queryset = queryset.filter(
+                Q(title__icontains=q) | Q(clay__name__icontains=q) | Q(studio__name__icontains=q)
+            )
+        if data.get('clay'):
+            queryset = queryset.filter(clay=data['clay'])
+        if data.get('studio'):
+            queryset = queryset.filter(studio=data['studio'])
+        sorts = {'': '-created_at', 'title': 'title', 'clay': 'clay__name'}
+        return queryset.order_by(sorts[data.get('sort') or ''])
+
+
+class ClayFilterForm(HearthFormMixin, forms.Form):
+    placeholders = {'q': 'stoneware'}
+    q = forms.CharField(required=False, label='Search')
+    sort = forms.ChoiceField(
+        required=False,
+        label='Sort',
+        choices=[
+            ('', 'Name'),
+            ('cone', 'Cone'),
+        ],
+    )
+
+    def filter(self, queryset):
+        data = self.cleaned_data
+        q = data.get('q')
+        if q:
+            queryset = queryset.filter(Q(name__icontains=q) | Q(cone__icontains=q))
+        sorts = {'': 'name', 'cone': 'cone'}
+        return queryset.order_by(sorts[data.get('sort') or ''])
+
+
+class GlazeFilterForm(HearthFormMixin, forms.Form):
+    placeholders = {'q': 'celadon'}
+    q = forms.CharField(required=False, label='Search')
+    finish = forms.ChoiceField(
+        required=False,
+        choices=[('', 'Any finish'), *Glaze.Finish.choices],
+    )
+    food_safe = forms.ChoiceField(
+        required=False,
+        label='Food safe',
+        choices=[
+            ('', 'Any'),
+            ('yes', 'Food safe'),
+            ('no', 'Not for food'),
+        ],
+    )
+    sort = forms.ChoiceField(
+        required=False,
+        label='Sort',
+        choices=[
+            ('', 'Name'),
+            ('color', 'Colour'),
+        ],
+    )
+
+    def filter(self, queryset):
+        data = self.cleaned_data
+        q = data.get('q')
+        if q:
+            queryset = queryset.filter(Q(name__icontains=q) | Q(color__icontains=q))
+        if data.get('finish'):
+            queryset = queryset.filter(finish=data['finish'])
+        if data.get('food_safe') == 'yes':
+            queryset = queryset.filter(food_safe=True)
+        elif data.get('food_safe') == 'no':
+            queryset = queryset.filter(food_safe=False)
+        sorts = {'': 'name', 'color': 'color'}
+        return queryset.order_by(sorts[data.get('sort') or ''])

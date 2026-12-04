@@ -4,6 +4,7 @@
 
 {% block content %}
   <h1>Gallery</h1>
+  {% include "partials/filter_bar.html" %}
   <div class="row g-3">
     {% for piece in pieces %}
       <div class="col-md-6 col-lg-4">
@@ -16,7 +17,7 @@
         </article>
       </div>
     {% empty %}
-      <p>No published pieces yet.</p>
+      <p>{% if filtered %}Nothing matches.{% else %}No published pieces yet.{% endif %}</p>
     {% endfor %}
   </div>
 {% endblock %}

@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load hearth_tags %}
 
 {% block title %}Book a piece{% endblock %}
 
 {% block content %}
   <section class="panel">
     <h1>Book a piece</h1>
-    <p>{{ firing.kiln.name }} · {{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature }} °C</p>
+    <p>{{ firing.kiln.name }} · {{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature|celsius }}</p>
     <form method="post">
       {% csrf_token %}
       {% include "partials/fields.html" %}

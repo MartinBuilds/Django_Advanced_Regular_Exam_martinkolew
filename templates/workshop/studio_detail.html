@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load hearth_tags %}
 
 {% block title %}{{ studio.name }}{% endblock %}
 
@@ -23,7 +24,7 @@
     {% for tool in studio.equipment.all %}
       <p class="mb-1">
         {{ tool.name }} · {{ tool.get_kind_display }}
-        {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature }} °C{% endif %}
+        {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature|celsius }}{% endif %}
         {% if not tool.is_active %} · Not in use{% endif %}
         {% if user.is_authenticated and tool.added_by_id == user.id %}
           · <a href="{% url 'equipment_update' tool.pk %}">Edit</a>

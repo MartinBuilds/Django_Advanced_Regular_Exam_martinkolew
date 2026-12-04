@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load hearth_tags %}
 
 {% block title %}{{ firing.kiln.name }}{% endblock %}
 
 {% block content %}
   <section class="panel">
     <h1>{{ firing.kiln.name }}</h1>
-    <p>{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature }} °C · {{ firing.get_status_display }}</p>
+    <p>{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature|celsius }} · {{ firing.get_status_display }}</p>
     <p>Lead: {{ firing.lead.get_full_name|default:firing.lead.username }}</p>
     <p>{{ firing.notes|linebreaksbr }}</p>
     {% if user.is_authenticated and firing.lead_id == user.id %}

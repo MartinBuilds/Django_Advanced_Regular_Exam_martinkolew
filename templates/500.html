@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Something went wrong{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h1>Something went wrong</h1>
+    <p>The studio could not finish this request. Please try again.</p>
+    <a class="btn btn-clay" href="{% url 'home' %}">Back home</a>
+  </section>
+{% endblock %}

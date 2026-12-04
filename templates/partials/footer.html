@@ -18,6 +18,8 @@
       {% if user.is_staff %}
         <a href="{% url 'admin:index' %}">Desk</a>
       {% endif %}
+      <a href="{% url 'page_not_found' %}">Missing page</a>
+      <a href="{% url 'server_error' %}">Server error</a>
     </nav>
   </div>
 </footer>

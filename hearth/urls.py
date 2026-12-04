@@ -3,10 +3,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from hearth.views import HomeView
+from hearth.views import HomeView, PageNotFoundView, ServerErrorView
 
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
+    path('page-not-found/', PageNotFoundView.as_view(), name='page_not_found'),
+    path('server-error/', ServerErrorView.as_view(), name='server_error'),
     path('admin/', admin.site.urls),
     path('', include('accounts.urls')),
     path('', include('workshop.urls')),
@@ -16,3 +18,6 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler404 = 'hearth.views.page_not_found'
+handler500 = 'hearth.views.server_error'

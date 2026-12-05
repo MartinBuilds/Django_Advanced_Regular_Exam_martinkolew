@@ -1,6 +1,7 @@
 from rest_framework import generics, permissions
 
-from api.serializers import PieceSerializer
+from api.serializers import FiringSerializer, PieceSerializer
+from firings.models import Firing
 from pieces.models import Piece
 
 
@@ -21,4 +22,20 @@ class PublishedPieceListView(PublishedPieceView, generics.ListAPIView):
 
 
 class PublishedPieceDetailView(PublishedPieceView, generics.RetrieveAPIView):
+    pass
+
+
+class FiringReadView:
+    serializer_class = FiringSerializer
+    permission_classes = [permissions.AllowAny]
+
+    def get_queryset(self):
+        return Firing.objects.select_related('kiln', 'lead').prefetch_related('bookings__piece')
+
+
+class FiringListView(FiringReadView, generics.ListAPIView):
+    pass
+
+
+class FiringDetailView(FiringReadView, generics.RetrieveAPIView):
     pass

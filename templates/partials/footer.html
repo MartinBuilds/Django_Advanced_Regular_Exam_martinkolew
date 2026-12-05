@@ -9,6 +9,7 @@
       <a href="{% url 'glaze_list' %}">Glazes</a>
       <a href="{% url 'gallery' %}">Gallery</a>
       <a href="{% url 'firing_list' %}">Schedule</a>
+      <a href="{% url 'api_piece_list' %}">Pieces API</a>
       {% if user.is_authenticated %}
         <a href="{% url 'profile' %}">Profile</a>
       {% else %}

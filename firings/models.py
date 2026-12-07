@@ -57,6 +57,21 @@ class Firing(models.Model):
     def accepts_bookings(self):
         return self.status == self.Status.OPEN and self.scheduled_for > timezone.now()
 
+    def save(self, *args, **kwargs):
+        previous_status = None
+        if self.pk:
+            previous_status = (
+                type(self).objects.filter(pk=self.pk).values_list('status', flat=True).first()
+            )
+        super().save(*args, **kwargs)
+        finished = {self.Status.DONE, self.Status.CLOSED}
+        if self.status in finished and previous_status not in finished:
+            Job.objects.get_or_create(
+                firing=self,
+                kind=Job.Kind.FIRING_NOTICE,
+                status=Job.Status.PENDING,
+            )
+
     def clean(self):
         super().clean()
         errors = {}

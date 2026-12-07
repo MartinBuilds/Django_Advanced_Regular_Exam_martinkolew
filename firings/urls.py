@@ -8,9 +8,11 @@ from firings.views import (
     FiringDetailView,
     FiringListView,
     FiringUpdateView,
+    NotificationListView,
 )
 
 urlpatterns = [
+    path('notices/', NotificationListView.as_view(), name='notice_list'),
     path('firings/new/', FiringCreateView.as_view(), name='firing_create'),
     path('firings/<int:pk>/edit/', FiringUpdateView.as_view(), name='firing_update'),
     path('firings/<int:pk>/delete/', FiringDeleteView.as_view(), name='firing_delete'),

@@ -6,8 +6,19 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 
 from accounts.mixins import OwnerRequiredMixin
 from firings.forms import BookingForm, FiringFilterForm, FiringForm
-from firings.models import Firing, FiringBooking
+from firings.models import Firing, FiringBooking, Notification
 from hearth.lists import FilteredListMixin
+
+
+class NotificationListView(LoginRequiredMixin, ListView):
+    template_name = 'firings/notification_list.html'
+    context_object_name = 'notices'
+
+    def get_queryset(self):
+        return (
+            Notification.objects.filter(recipient=self.request.user)
+            .select_related('firing', 'firing__kiln')
+        )
 
 
 class FiringListView(FilteredListMixin, ListView):

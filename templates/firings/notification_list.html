@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Notices{% endblock %}
+
+{% block content %}
+  <h1>Notices</h1>
+  {% for notice in notices %}
+    <article class="catalog-card mb-3">
+      <p class="mb-1">{{ notice.message }}</p>
+      <p class="mb-0">
+        <a href="{{ notice.firing.get_absolute_url }}">{{ notice.firing.kiln.name }}</a>
+        · {{ notice.created_at|date:"j M Y, H:i" }}
+      </p>
+    </article>
+  {% empty %}
+    <p>No notices yet.</p>
+  {% endfor %}
+{% endblock %}

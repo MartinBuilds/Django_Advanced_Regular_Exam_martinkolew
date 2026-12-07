@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 
@@ -96,3 +97,57 @@ class FiringBooking(models.Model):
 
     def get_absolute_url(self):
         return self.firing.get_absolute_url()
+
+
+class Job(models.Model):
+    class Kind(models.TextChoices):
+        FIRING_NOTICE = 'firing_notice', 'Firing notice'
+
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        DONE = 'done', 'Done'
+        FAILED = 'failed', 'Failed'
+
+    kind = models.CharField(max_length=40, choices=Kind.choices)
+    firing = models.ForeignKey(Firing, on_delete=models.CASCADE, related_name='jobs')
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    last_error = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ['created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['firing', 'kind'],
+                condition=Q(status='pending'),
+                name='one_pending_job_per_firing',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.get_kind_display()} for {self.firing_id}'
+
+
+class Notification(models.Model):
+    recipient = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='notifications',
+    )
+    firing = models.ForeignKey(Firing, on_delete=models.CASCADE, related_name='notifications')
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['recipient', 'firing'],
+                name='one_notice_per_member_per_firing',
+            ),
+        ]
+
+    def __str__(self):
+        return f'Notice for {self.recipient_id} about firing {self.firing_id}'

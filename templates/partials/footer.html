@@ -13,6 +13,7 @@
       <a href="{% url 'api_firing_list' %}">Firings API</a>
       {% if user.is_authenticated %}
         <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'notice_list' %}">Notices</a>
       {% else %}
         <a href="{% url 'login' %}">Log in</a>
         <a href="{% url 'register' %}">Register</a>

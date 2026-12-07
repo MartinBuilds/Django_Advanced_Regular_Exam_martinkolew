@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from firings.models import Firing, FiringBooking
+from firings.models import Firing, FiringBooking, Job, Notification
 
 
 @admin.register(Firing)
@@ -14,3 +14,15 @@ class FiringAdmin(admin.ModelAdmin):
 class FiringBookingAdmin(admin.ModelAdmin):
     list_display = ('firing', 'piece', 'booked_by', 'booked_at')
     list_filter = ('firing',)
+
+
+@admin.register(Job)
+class JobAdmin(admin.ModelAdmin):
+    list_display = ('kind', 'firing', 'status', 'created_at', 'finished_at')
+    list_filter = ('status', 'kind')
+
+
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ('recipient', 'firing', 'created_at', 'read_at')
+    list_filter = ('created_at',)

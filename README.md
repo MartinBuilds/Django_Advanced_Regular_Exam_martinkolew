@@ -2,9 +2,13 @@
 
 Hearth is a membership ceramics studio. Visitors can browse the public catalogue, the gallery, and the firing schedule. Members keep draft pieces private, book their own work into an open firing, and read notices when that firing is closed or done. Stewards look after the rooms, tools, clays, glazes, and the schedule.
 
+The live site is https://hearth-martinkolew.onrender.com. The free host sleeps after about 15 minutes without a visit. The first open shows Render's own screen for about a minute. Refresh, and Hearth loads. The instance then stays awake for about 15 minutes.
+
 ## Local setup
 
 Python 3.12 is required. Django 6 does not run on the system Python 3.9.
+
+Dependencies, pinned in `requirements.txt`: Django 6.1.3, Django REST framework 3.18.3, Pillow 13.0.0, psycopg 3.3.9, Gunicorn 27.0.1, and WhiteNoise 6.12.0.
 
 ```bash
 python3.12 -m venv .venv
@@ -102,20 +106,28 @@ When `DEBUG` is false, the session and CSRF cookies are sent only over HTTPS, an
 
 ## Production
 
-The host needs Python 3.12, the packages in `requirements.txt`, and a PostgreSQL database. `Procfile` migrates on release and starts Gunicorn.
+The host needs Python 3.12, the packages in `requirements.txt`, and a PostgreSQL database. `Procfile` starts Gunicorn and lists a release step that runs `migrate`. The free Render plan skips that release step, so the build command migrates as well.
 
 Build command:
 
 ```bash
-pip install -r requirements.txt && python manage.py collectstatic --noinput
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
 ```
 
-Set `DEBUG=False`, a long `SECRET_KEY`, `ALLOWED_HOSTS` to the host name, `CSRF_TRUSTED_ORIGINS` to the `https://` address, and the `POSTGRES_*` variables from the database. Use `POSTGRES_SSLMODE=require` when the provider asks for SSL.
+Start command:
 
-After the first deploy, create a desk user in the host shell:
+```bash
+gunicorn hearth.wsgi:application --bind 0.0.0.0:$PORT
+```
+
+Set `DEBUG=False`, a long `SECRET_KEY`, `ALLOWED_HOSTS` to the host name, `CSRF_TRUSTED_ORIGINS` to the `https://` address, and the `POSTGRES_*` variables from the database. Use `POSTGRES_SSLMODE=require` when the provider asks for SSL. On this deploy the host is `hearth-martinkolew.onrender.com` and the trusted origin is `https://hearth-martinkolew.onrender.com`.
+
+The desk account on the live site is already created. On a host with no shell, create that user from your own machine while the production `POSTGRES_*` variables are set:
 
 ```bash
 python manage.py createsuperuser
 ```
 
 Promote a steward from the desk by adding that user to the Steward group.
+
+Uploaded photos are stored on the instance disk and served from `media/` while the instance is running. The free disk is cleared when the service sleeps or is deployed again, so a photo can disappear while the piece row stays.

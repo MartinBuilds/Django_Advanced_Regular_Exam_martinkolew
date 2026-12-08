@@ -30,3 +30,9 @@ cp .env.example .env
 | `SECRET_KEY` | a local-only key inside settings | Django secret key |
 | `DEBUG` | `True` | Turn off in production |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1` | Hosts allowed to serve the site |
+| `POSTGRES_DB` | empty | When set, the app uses PostgreSQL instead of SQLite |
+| `POSTGRES_USER` | empty | Database user |
+| `POSTGRES_PASSWORD` | empty | Database password |
+| `POSTGRES_HOST` | `localhost` | Database host |
+| `POSTGRES_PORT` | `5432` | Database port |
+| `POSTGRES_SSLMODE` | empty | Set to `require` on a host that demands SSL |

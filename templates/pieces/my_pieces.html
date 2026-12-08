@@ -3,19 +3,48 @@
 {% block title %}My pieces{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">My pieces</h1>
-    <a class="btn btn-clay" href="{% url 'piece_create' %}">New piece</a>
+  <header class="page-head">
+    <h1>My pieces</h1>
+    <p class="page-lede">Your drafts and published pieces. A draft stays with you.</p>
+  </header>
+  <div class="work-bar">
+    <a class="btn btn-clay work-add" href="{% url 'piece_create' %}">New piece</a>
   </div>
-  {% for piece in pieces %}
-    <article class="catalog-card mb-3">
-      <h2 class="h4"><a href="{{ piece.get_absolute_url }}">{{ piece.title }}</a></h2>
-      <p class="mb-2">{{ piece.get_status_display }} · {{ piece.clay.name }}</p>
-      <a href="{% url 'piece_update' piece.slug %}">Edit</a>
-      ·
-      <a href="{% url 'piece_delete' piece.slug %}">Delete</a>
-    </article>
-  {% empty %}
-    <p>You have not added a piece yet.</p>
-  {% endfor %}
+  {% if pieces %}
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>My pieces <span class="count-badge">{{ pieces|length }}</span></h2>
+      </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Piece</th>
+            <th>Clay</th>
+            <th>Studio</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for piece in pieces %}
+            <tr>
+              <td><a class="row-title" href="{{ piece.get_absolute_url }}">{{ piece.title }}</a></td>
+              <td>{{ piece.clay.name }}</td>
+              <td>{{ piece.studio.name }}</td>
+              <td><span class="pill pill-{{ piece.status }}">{{ piece.get_status_display }}</span></td>
+              <td>{{ piece.updated_at|date:"M j, Y" }}</td>
+              <td class="row-actions">
+                <a href="{% url 'piece_update' piece.slug %}">Edit</a>
+                ·
+                <a href="{% url 'piece_delete' piece.slug %}">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% else %}
+    <p class="empty-note">You have not added a piece yet.</p>
+  {% endif %}
 {% endblock %}

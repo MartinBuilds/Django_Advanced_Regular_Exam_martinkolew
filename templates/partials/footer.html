@@ -1,28 +1,6 @@
-<footer class="site-footer py-4">
-  <div class="container d-flex flex-wrap gap-3 justify-content-between">
-    <span>Hearth, a members' kiln.</span>
-    <nav class="d-flex flex-wrap gap-3">
-      <a href="{% url 'home' %}">Home</a>
-      <a href="{% url 'about' %}">About</a>
-      <a href="{% url 'studio_list' %}">Studios</a>
-      <a href="{% url 'clay_list' %}">Clays</a>
-      <a href="{% url 'glaze_list' %}">Glazes</a>
-      <a href="{% url 'gallery' %}">Gallery</a>
-      <a href="{% url 'firing_list' %}">Schedule</a>
-      <a href="{% url 'api_piece_list' %}">Pieces API</a>
-      <a href="{% url 'api_firing_list' %}">Firings API</a>
-      {% if user.is_authenticated %}
-        <a href="{% url 'profile' %}">Profile</a>
-        <a href="{% url 'notice_list' %}">Notices</a>
-      {% else %}
-        <a href="{% url 'login' %}">Log in</a>
-        <a href="{% url 'register' %}">Register</a>
-      {% endif %}
-      {% if user.is_staff %}
-        <a href="{% url 'admin:index' %}">Desk</a>
-      {% endif %}
-      <a href="{% url 'page_not_found' %}">Missing page</a>
-      <a href="{% url 'server_error' %}">Server error</a>
-    </nav>
+<footer class="site-footer">
+  <div class="container footer-line">
+    <p class="footer-note">A members' kiln.</p>
+    <span class="footer-rule" aria-hidden="true"></span>
   </div>
 </footer>

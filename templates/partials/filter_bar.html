@@ -1,15 +1,15 @@
-<form class="panel filter-bar mb-4" method="get">
-  <div class="row g-3 align-items-end">
+<form class="filter-bar" method="get">
+  <div class="filter-fields">
     {% for field in filter_form %}
-      <div class="col-md-6 col-lg-3">
-        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      <div class="filter-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
         {% for error in field.errors %}
           <div class="invalid-feedback d-block">{{ error }}</div>
         {% endfor %}
       </div>
     {% endfor %}
-    <div class="col-12">
+    <div class="filter-actions">
       <button class="btn btn-clay" type="submit">Apply</button>
       <a class="btn btn-outline-secondary" href="{{ request.path }}">Clear</a>
     </div>

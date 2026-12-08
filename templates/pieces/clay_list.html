@@ -3,23 +3,39 @@
 {% block title %}Clays{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Clays</h1>
+  <header class="page-head">
+    <h1>Clays</h1>
+    <p class="page-lede">Clay bodies kept in the studio.</p>
+  </header>
+  <div class="work-bar">
+    {% include "partials/filter_bar.html" %}
     {% if perms.pieces.add_claybody %}
-      <a class="btn btn-clay" href="{% url 'clay_create' %}">New clay</a>
+      <a class="btn btn-clay work-add" href="{% url 'clay_create' %}">New clay</a>
     {% endif %}
   </div>
-  {% include "partials/filter_bar.html" %}
-  <div class="row g-3">
-    {% for clay in clays %}
-      <div class="col-md-6">
-        <article class="catalog-card">
-          <h2 class="h4"><a href="{{ clay.get_absolute_url }}">{{ clay.name }}</a></h2>
-          <p class="mb-0">{{ clay.cone }}</p>
-        </article>
+  {% if clays %}
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>Clays <span class="count-badge">{{ clays|length }}</span></h2>
       </div>
-    {% empty %}
-      <p>{% if filtered %}Nothing matches.{% else %}No clays yet.{% endif %}</p>
-    {% endfor %}
-  </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Clay</th>
+            <th>Cone</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for clay in clays %}
+            <tr>
+              <td><a class="row-title" href="{{ clay.get_absolute_url }}">{{ clay.name }}</a></td>
+              <td>{{ clay.cone }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% else %}
+    <p class="empty-note">{% if filtered %}Nothing matches.{% else %}No clays yet.{% endif %}</p>
+  {% endif %}
 {% endblock %}

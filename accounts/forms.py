@@ -23,7 +23,7 @@ class RegisterForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['username'].widget.attrs['placeholder'] = 'Username'
+        self.fields['username'].widget.attrs['placeholder'] = 'Choose a username'
         self.fields['first_name'].required = True
         self.fields['first_name'].widget.attrs['placeholder'] = 'First name'
         self.fields['first_name'].error_messages['required'] = 'Enter your first name.'
@@ -31,9 +31,10 @@ class RegisterForm(UserCreationForm):
         self.fields['last_name'].widget.attrs['placeholder'] = 'Last name'
         self.fields['last_name'].error_messages['required'] = 'Enter your last name.'
         self.fields['email'].widget.attrs['placeholder'] = 'you@example.com'
-        self.fields['password1'].widget.attrs['placeholder'] = 'Password'
+        self.fields['password1'].widget.attrs['placeholder'] = 'Create a password'
         self.fields['password1'].help_text = 'At least 8 characters. Not only numbers.'
-        self.fields['password2'].widget.attrs['placeholder'] = 'Repeat the password'
+        self.fields['password2'].widget.attrs['placeholder'] = 'Repeat your password'
+        self.fields['password2'].help_text = 'Enter the same password as above, for verification.'
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()

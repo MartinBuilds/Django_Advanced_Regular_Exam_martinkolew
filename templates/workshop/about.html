@@ -1,11 +1,90 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}About{% endblock %}
 
 {% block content %}
-  <section class="panel">
-    <h1>About Hearth</h1>
-    <p>Hearth is a membership studio. Members keep their own pieces. Stewards look after the rooms, the clay, the glazes, and the kilns.</p>
-    <p class="mb-0">The gallery and the firing schedule show what is ready to be seen. Drafts stay with the person who made them.</p>
+  <section class="about-hero">
+    <div>
+      <p class="kicker">About Hearth</p>
+      <h1>A membership studio for clay, kilns, and the pieces they hold.</h1>
+      <p>Members keep their own pieces and book them into a firing. Stewards look after the rooms, the clay, and the fire. A draft stays with the person who made it.</p>
+      <div class="actions">
+        {% if user.is_authenticated %}
+          <a class="btn btn-pill" href="{% url 'profile' %}">Your profile</a>
+        {% else %}
+          <a class="btn btn-pill" href="{% url 'register' %}">Join the studio</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{% url 'gallery' %}">See the gallery</a>
+      </div>
+    </div>
+    <img src="{% static 'img/about-shelves.jpg' %}" alt="Bowls drying on the studio shelves">
+  </section>
+
+  <section class="about-block">
+    <div class="about-intro">
+      <p class="kicker">How it works</p>
+      <h2>From clay to creation.</h2>
+    </div>
+    <div class="step-grid">
+      <article class="step-card">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12h16c0 6-3.5 11-8 11S8 18 8 12z"/><path d="M11 12c.4-3 2-5 5-5s4.6 2 5 5"/></svg>
+        <h3>Shape</h3>
+        <p>Make a piece in your own name. It begins as a draft, and only you can open it.</p>
+      </article>
+      <article class="step-card">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c5 0 8-3.2 8-7.2 0-3.2-2.2-5-3.4-6.8-1.4-2-1.2-4.2-.4-6-2.2 2.4-5.6 3.2-5.6 6.4 0-2.2-1.6-3.6-3.2-4.6 0 2.6-.2 4.4-1.6 6.2C8.4 17 7 18.8 7 21.2 7 24.6 10.6 27 16 27z"/></svg>
+        <h3>Fire</h3>
+        <p>Book your own piece into an open firing. The date has to be ahead, and the kiln has a limit.</p>
+      </article>
+      <article class="step-card">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20h12v6H8zM11 14h12v6H11zM14 8h12v6H14z"/></svg>
+        <h3>Share</h3>
+        <p>A published piece shows in the gallery with its clay, glaze, and studio. Drafts stay private.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-stewards">
+    <div>
+      <p class="kicker">The stewards</p>
+      <h2>The people behind the kiln.</h2>
+      <p>I am one of the stewards. We look after the studios, the wheels and kilns, the clays, and the glazes. We write the firing schedule and keep an open firing in the future, so a member can book a place.</p>
+    </div>
+    <img src="{% static 'img/about-kiln.jpg' %}" alt="The kiln in the studio">
+  </section>
+
+  <section class="about-split">
+    <img src="{% static 'img/about-bowls.jpg' %}" alt="A stack of bowls on the worktable">
+    <article>
+      <h3>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="8" width="20" height="18" rx="2"/><path d="M6 13h20M12 6v4M20 6v4"/></svg>
+        Schedule &amp; firings
+      </h3>
+      <p>The schedule lists every firing. You can book only a piece you made. When the firing is done or closed, the notice names the kiln and the time, not a private piece.</p>
+      <a href="{% url 'firing_list' %}">View the schedule →</a>
+    </article>
+    <article>
+      <h3>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="20.5" cy="13" r="2.6"/><path d="M6.5 23c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M17 22.6c.5-2.2 2.2-3.5 4.2-3.5 1.8 0 3.3 1 4 2.8"/></svg>
+        Membership
+      </h3>
+      <p>A membership is your place here. You keep drafts, book your own work, and read your own notices. Stewards look after the rooms and the fire.</p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">See your profile →</a>
+      {% else %}
+        <a href="{% url 'register' %}">See membership details →</a>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="about-cta">
+    <h2>Make something yours.</h2>
+    <p>Join, keep a draft, and book it into the next open firing.</p>
+    {% if user.is_authenticated %}
+      <a class="btn btn-pill" href="{% url 'my_pieces' %}">My pieces →</a>
+    {% else %}
+      <a class="btn btn-pill" href="{% url 'register' %}">Join the studio →</a>
+    {% endif %}
   </section>
 {% endblock %}

@@ -6,33 +6,54 @@
 {% block content %}
   <section class="panel">
     <h1>{{ studio.name }}</h1>
-    <p>{{ studio.address }}</p>
+    <dl class="meta">
+      <div><dt>Address</dt><dd>{{ studio.address }}</dd></div>
+    </dl>
     <p>{{ studio.description|linebreaksbr }}</p>
     {% if user.is_authenticated and studio.created_by_id == user.id %}
-      <p>
-        <a href="{% url 'studio_update' studio.slug %}">Edit studio</a>
-        ·
-        <a href="{% url 'studio_delete' studio.slug %}">Delete studio</a>
-      </p>
+      <div class="sheet-actions">
+        <a class="btn btn-clay" href="{% url 'studio_update' studio.slug %}">Edit studio</a>
+        <a class="btn btn-outline-danger" href="{% url 'studio_delete' studio.slug %}">Delete studio</a>
+      </div>
     {% endif %}
-    <div class="d-flex justify-content-between align-items-center">
-      <h2 class="h4 mb-0">Equipment</h2>
+  </section>
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2>Equipment</h2>
       {% if perms.workshop.add_equipment %}
         <a href="{% url 'equipment_create' %}">Add a tool</a>
       {% endif %}
     </div>
-    {% for tool in studio.equipment.all %}
-      <p class="mb-1">
-        {{ tool.name }} · {{ tool.get_kind_display }}
-        {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature|celsius }}{% endif %}
-        {% if not tool.is_active %} · Not in use{% endif %}
-        {% if user.is_authenticated and tool.added_by_id == user.id %}
-          · <a href="{% url 'equipment_update' tool.pk %}">Edit</a>
-          · <a href="{% url 'equipment_delete' tool.pk %}">Delete</a>
-        {% endif %}
-      </p>
-    {% empty %}
-      <p class="mb-0">No equipment in this studio yet.</p>
-    {% endfor %}
+    {% if studio.equipment.all %}
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Kind</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tool in studio.equipment.all %}
+            <tr>
+              <td>{{ tool.name }}{% if not tool.is_active %} · Not in use{% endif %}</td>
+              <td>
+                {{ tool.get_kind_display }}
+                {% if tool.kind == 'kiln' and tool.max_temperature %} · {{ tool.max_temperature|celsius }}{% endif %}
+              </td>
+              <td class="row-actions">
+                {% if user.is_authenticated and tool.added_by_id == user.id %}
+                  <a href="{% url 'equipment_update' tool.pk %}">Edit</a>
+                  ·
+                  <a href="{% url 'equipment_delete' tool.pk %}">Delete</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty-note">No equipment in this studio yet.</p>
+    {% endif %}
   </section>
 {% endblock %}

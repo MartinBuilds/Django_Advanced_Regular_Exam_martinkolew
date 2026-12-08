@@ -2,17 +2,32 @@
 {% load hearth_tags %}
 
 {% block content %}
-  <section class="hero">
-    <h1>Hearth</h1>
-    <p class="lead">A membership studio for clay, kilns, and the pieces they hold.</p>
-    <p><a href="{% url 'gallery' %}">Gallery</a> · <a href="{% url 'firing_list' %}">Schedule</a> · <a href="{% url 'studio_list' %}">Studios</a> · <a href="{% url 'clay_list' %}">Clays</a> · <a href="{% url 'glaze_list' %}">Glazes</a></p>
-    <p>{% catalogue_counts %}</p>
-    {% if user.is_authenticated %}
-      <p>Signed in as {{ user.get_full_name|default:user.username }}.</p>
-      <a class="btn btn-clay" href="{% url 'profile' %}">Your profile</a>
-    {% else %}
-      <a class="btn btn-clay" href="{% url 'register' %}">Join the studio</a>
-      <a class="btn btn-outline-secondary ms-2" href="{% url 'login' %}">Log in</a>
-    {% endif %}
+  <section class="welcome">
+    <div class="welcome-copy">
+      <p class="kicker">Membership kiln</p>
+      <h1>A membership studio for clay, kilns, and the pieces they hold.</h1>
+      <div class="actions">
+        {% if user.is_authenticated %}
+          <p class="signed-in">Signed in as {{ user.get_full_name|default:user.username }}.</p>
+          <a class="btn btn-pill" href="{% url 'profile' %}">Your profile</a>
+        {% else %}
+          <a class="btn btn-pill" href="{% url 'register' %}">Join the studio</a>
+          <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+    <aside class="welcome-card">
+      <p class="welcome-label">In the studio</p>
+      <p class="counts">{% catalogue_counts %}</p>
+      <ul class="welcome-links">
+        <li><a href="{% url 'api_piece_list' %}">Pieces API</a></li>
+        <li><a href="{% url 'api_firing_list' %}">Firings API</a></li>
+        {% if user.is_staff %}
+          <li><a href="{% url 'admin:index' %}">Desk</a></li>
+        {% endif %}
+        <li><a href="{% url 'page_not_found' %}">Missing page</a></li>
+        <li><a href="{% url 'server_error' %}">Server error</a></li>
+      </ul>
+    </aside>
   </section>
 {% endblock %}

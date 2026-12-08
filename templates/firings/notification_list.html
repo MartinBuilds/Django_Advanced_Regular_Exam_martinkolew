@@ -3,16 +3,35 @@
 {% block title %}Notices{% endblock %}
 
 {% block content %}
-  <h1>Notices</h1>
-  {% for notice in notices %}
-    <article class="catalog-card mb-3">
-      <p class="mb-1">{{ notice.message }}</p>
-      <p class="mb-0">
-        <a href="{{ notice.firing.get_absolute_url }}">{{ notice.firing.kiln.name }}</a>
-        · {{ notice.created_at|date:"j M Y, H:i" }}
-      </p>
-    </article>
-  {% empty %}
-    <p>No notices yet.</p>
-  {% endfor %}
+  <header class="page-head">
+    <h1>Notices</h1>
+    <p class="page-lede">When a firing you booked is finished or closed.</p>
+  </header>
+  {% if notices %}
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>Notices <span class="count-badge">{{ notices|length }}</span></h2>
+      </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Notice</th>
+            <th>Kiln</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for notice in notices %}
+            <tr>
+              <td>{{ notice.message }}</td>
+              <td><a class="row-title" href="{{ notice.firing.get_absolute_url }}">{{ notice.firing.kiln.name }}</a></td>
+              <td>{{ notice.created_at|date:"M j, Y, H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% else %}
+    <p class="empty-note">No notices yet.</p>
+  {% endif %}
 {% endblock %}

@@ -3,23 +3,39 @@
 {% block title %}Studios{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Studios</h1>
+  <header class="page-head">
+    <h1>Studios</h1>
+    <p class="page-lede">Rooms, wheels, and kilns.</p>
+  </header>
+  <div class="work-bar">
+    {% include "partials/filter_bar.html" %}
     {% if perms.workshop.add_studio %}
-      <a class="btn btn-clay" href="{% url 'studio_create' %}">New studio</a>
+      <a class="btn btn-clay work-add" href="{% url 'studio_create' %}">New studio</a>
     {% endif %}
   </div>
-  {% include "partials/filter_bar.html" %}
-  <div class="row g-3">
-    {% for studio in studios %}
-      <div class="col-md-6">
-        <article class="catalog-card">
-          <h2 class="h4"><a href="{{ studio.get_absolute_url }}">{{ studio.name }}</a></h2>
-          <p class="mb-0">{{ studio.address }}</p>
-        </article>
+  {% if studios %}
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>Studios <span class="count-badge">{{ studios|length }}</span></h2>
       </div>
-    {% empty %}
-      <p>{% if filtered %}Nothing matches.{% else %}No studios yet.{% endif %}</p>
-    {% endfor %}
-  </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Studio</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for studio in studios %}
+            <tr>
+              <td><a class="row-title" href="{{ studio.get_absolute_url }}">{{ studio.name }}</a></td>
+              <td>{{ studio.address }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% else %}
+    <p class="empty-note">{% if filtered %}Nothing matches.{% else %}No studios yet.{% endif %}</p>
+  {% endif %}
 {% endblock %}

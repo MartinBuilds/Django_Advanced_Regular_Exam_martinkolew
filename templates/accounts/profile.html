@@ -5,11 +5,15 @@
 {% block content %}
   <section class="panel">
     <h1>{{ profile.get_full_name|default:profile.username }}</h1>
-    <p>Username: {{ profile.username }}</p>
-    <p>Email: {{ profile.email|default:"—" }}</p>
-    <p>Phone: {{ profile.phone|default:"—" }}</p>
-    <p>Member since: {{ profile.membership_started|date:"j M Y"|default:"—" }}</p>
-    <p>{{ profile.bio|linebreaksbr }}</p>
-    <a class="btn btn-clay" href="{% url 'profile_edit' %}">Edit profile</a>
+    <dl class="meta">
+      <div><dt>Username</dt><dd>{{ profile.username }}</dd></div>
+      <div><dt>Email</dt><dd>{{ profile.email|default:"—" }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ profile.phone|default:"—" }}</dd></div>
+      <div><dt>Member since</dt><dd>{{ profile.membership_started|date:"j M Y"|default:"—" }}</dd></div>
+    </dl>
+    {% if profile.bio %}<p>{{ profile.bio|linebreaksbr }}</p>{% endif %}
+    <div class="sheet-actions">
+      <a class="btn btn-clay" href="{% url 'profile_edit' %}">Edit profile</a>
+    </div>
   </section>
 {% endblock %}

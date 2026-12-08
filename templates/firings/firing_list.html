@@ -4,23 +4,43 @@
 {% block title %}Schedule{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Schedule</h1>
+  <header class="page-head">
+    <h1>Schedule</h1>
+    <p class="page-lede">Firings, and the pieces booked into them.</p>
+  </header>
+  <div class="work-bar">
+    {% include "partials/filter_bar.html" %}
     {% if perms.firings.add_firing %}
-      <a class="btn btn-clay" href="{% url 'firing_create' %}">New firing</a>
+      <a class="btn btn-clay work-add" href="{% url 'firing_create' %}">New firing</a>
     {% endif %}
   </div>
-  {% include "partials/filter_bar.html" %}
-  <div class="row g-3">
-    {% for firing in firings %}
-      <div class="col-md-6">
-        <article class="catalog-card">
-          <h2 class="h4"><a href="{{ firing.get_absolute_url }}">{{ firing.kiln.name }}</a></h2>
-          <p class="mb-0">{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature|celsius }} · {{ firing.get_status_display }}</p>
-        </article>
+  {% if firings %}
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>Firings <span class="count-badge">{{ firings|length }}</span></h2>
       </div>
-    {% empty %}
-      <p>{% if filtered %}Nothing matches.{% else %}No firings scheduled.{% endif %}</p>
-    {% endfor %}
-  </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Kiln</th>
+            <th>When</th>
+            <th>Temperature</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for firing in firings %}
+            <tr>
+              <td><a class="row-title" href="{{ firing.get_absolute_url }}">{{ firing.kiln.name }}</a></td>
+              <td>{{ firing.scheduled_for|date:"D, M j, H:i" }}</td>
+              <td>{{ firing.temperature|celsius }}</td>
+              <td><span class="pill pill-{{ firing.status }}">{{ firing.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% else %}
+    <p class="empty-note">{% if filtered %}Nothing matches.{% else %}No firings scheduled.{% endif %}</p>
+  {% endif %}
 {% endblock %}

@@ -6,33 +6,48 @@
 {% block content %}
   <section class="panel">
     <h1>{{ firing.kiln.name }}</h1>
-    <p>{{ firing.scheduled_for|date:"j M Y, H:i" }} · {{ firing.temperature|celsius }} · {{ firing.get_status_display }}</p>
-    <p>Lead: {{ firing.lead.get_full_name|default:firing.lead.username }}</p>
-    <p>{{ firing.notes|linebreaksbr }}</p>
-    {% if user.is_authenticated and firing.lead_id == user.id %}
-      <p>
-        <a href="{% url 'firing_update' firing.pk %}">Edit firing</a>
-        ·
-        <a href="{% url 'firing_delete' firing.pk %}">Delete firing</a>
-      </p>
+    <dl class="meta">
+      <div><dt>When</dt><dd>{{ firing.scheduled_for|date:"j M Y, H:i" }}</dd></div>
+      <div><dt>Temperature</dt><dd>{{ firing.temperature|celsius }}</dd></div>
+      <div><dt>Status</dt><dd><span class="pill pill-{{ firing.status }}">{{ firing.get_status_display }}</span></dd></div>
+      <div><dt>Lead</dt><dd>{{ firing.lead.get_full_name|default:firing.lead.username }}</dd></div>
+    </dl>
+    {% if firing.notes %}<p>{{ firing.notes|linebreaksbr }}</p>{% endif %}
+    <div class="sheet-actions">
+      {% if user.is_authenticated and firing.lead_id == user.id %}
+        <a class="btn btn-clay" href="{% url 'firing_update' firing.pk %}">Edit firing</a>
+        <a class="btn btn-outline-danger" href="{% url 'firing_delete' firing.pk %}">Delete firing</a>
+      {% endif %}
+      {% if perms.firings.book_firing and firing.accepts_bookings %}
+        <a class="btn btn-clay" href="{% url 'booking_create' firing.pk %}">Book a piece</a>
+      {% endif %}
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="sheet-head"><h2>Booked pieces</h2></div>
+    {% if firing.bookings.all %}
+      <table class="sheet-table">
+        <tbody>
+          {% for booking in firing.bookings.all %}
+            <tr>
+              <td>
+                {% if booking.piece.status == 'published' or booking.piece.owner_id == user.id %}
+                  <a class="row-title" href="{{ booking.piece.get_absolute_url }}">{{ booking.piece.title }}</a>
+                {% else %}
+                  Private piece
+                {% endif %}
+              </td>
+              <td class="row-actions">
+                {% if user.is_authenticated and booking.booked_by_id == user.id %}
+                  <a href="{% url 'booking_delete' firing.pk booking.pk %}">Remove</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty-note">Nothing booked yet.</p>
     {% endif %}
-    {% if perms.firings.book_firing and firing.accepts_bookings %}
-      <p><a class="btn btn-clay" href="{% url 'booking_create' firing.pk %}">Book a piece</a></p>
-    {% endif %}
-    <h2 class="h4">Booked pieces</h2>
-    {% for booking in firing.bookings.all %}
-      <p class="mb-1">
-        {% if booking.piece.status == 'published' or booking.piece.owner_id == user.id %}
-          <a href="{{ booking.piece.get_absolute_url }}">{{ booking.piece.title }}</a>
-        {% else %}
-          Private piece
-        {% endif %}
-        {% if user.is_authenticated and booking.booked_by_id == user.id %}
-          · <a href="{% url 'booking_delete' firing.pk booking.pk %}">Remove</a>
-        {% endif %}
-      </p>
-    {% empty %}
-      <p class="mb-0">Nothing booked yet.</p>
-    {% endfor %}
   </section>
 {% endblock %}

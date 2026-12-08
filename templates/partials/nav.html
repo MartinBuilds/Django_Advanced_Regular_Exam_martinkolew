@@ -1,35 +1,37 @@
-<nav class="navbar navbar-expand-lg navbar-dark site-header">
-  <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}">Hearth</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-label="Open the menu">
-      <span class="navbar-toggler-icon"></span>
+<header class="site-header">
+  <div class="container mast">
+    <a class="brand" href="{% url 'home' %}">Hearth</a>
+    <button class="nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-label="Open the menu">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
-    <div class="collapse navbar-collapse" id="site-nav">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'gallery' or request.resolver_match.url_name == 'piece_detail' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'studio_list' or request.resolver_match.url_name == 'studio_detail' %}active{% endif %}" href="{% url 'studio_list' %}">Studios</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'clay_list' or request.resolver_match.url_name == 'clay_detail' %}active{% endif %}" href="{% url 'clay_list' %}">Clays</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'glaze_list' or request.resolver_match.url_name == 'glaze_detail' %}active{% endif %}" href="{% url 'glaze_list' %}">Glazes</a></li>
-        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'firing_list' or request.resolver_match.url_name == 'firing_detail' or request.resolver_match.url_name == 'firing_create' or request.resolver_match.url_name == 'firing_update' or request.resolver_match.url_name == 'firing_delete' or request.resolver_match.url_name == 'booking_create' or request.resolver_match.url_name == 'booking_delete' %}active{% endif %}" href="{% url 'firing_list' %}">Schedule</a></li>
+    <nav class="collapse site-nav" id="site-nav">
+      <ul class="section-nav">
+        <li><a class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'gallery' or request.resolver_match.url_name == 'piece_detail' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'studio_list' or request.resolver_match.url_name == 'studio_detail' %}active{% endif %}" href="{% url 'studio_list' %}">Studios</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'clay_list' or request.resolver_match.url_name == 'clay_detail' %}active{% endif %}" href="{% url 'clay_list' %}">Clays</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'glaze_list' or request.resolver_match.url_name == 'glaze_detail' %}active{% endif %}" href="{% url 'glaze_list' %}">Glazes</a></li>
+        <li><a class="{% if request.resolver_match.url_name == 'firing_list' or request.resolver_match.url_name == 'firing_detail' or request.resolver_match.url_name == 'firing_create' or request.resolver_match.url_name == 'firing_update' or request.resolver_match.url_name == 'firing_delete' or request.resolver_match.url_name == 'booking_create' or request.resolver_match.url_name == 'booking_delete' %}active{% endif %}" href="{% url 'firing_list' %}">Schedule</a></li>
       </ul>
-      <ul class="navbar-nav align-items-lg-center">
+      <ul class="account-nav">
         {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'my_pieces' or request.resolver_match.url_name == 'piece_create' %}active{% endif %}" href="{% url 'my_pieces' %}">My pieces</a></li>
-          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'notice_list' %}active{% endif %}" href="{% url 'notice_list' %}">Notices</a></li>
-          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_edit' %}active{% endif %}" href="{% url 'profile' %}">Profile</a></li>
-          <li class="nav-item">
+          <li><a class="{% if request.resolver_match.url_name == 'my_pieces' or request.resolver_match.url_name == 'piece_create' %}active{% endif %}" href="{% url 'my_pieces' %}">My pieces</a></li>
+          <li><a class="{% if request.resolver_match.url_name == 'notice_list' %}active{% endif %}" href="{% url 'notice_list' %}">Notices</a></li>
+          <li><a class="{% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_edit' %}active{% endif %}" href="{% url 'profile' %}">Profile</a></li>
+          <li>
             <form class="logout-form" method="post" action="{% url 'logout' %}">
               {% csrf_token %}
               <button type="submit">Log out</button>
             </form>
           </li>
         {% else %}
-          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Log in</a></li>
-          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'register' %}">Register</a></li>
+          <li><a class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Log in</a></li>
+          <li><a class="btn btn-pill" href="{% url 'register' %}">Register</a></li>
         {% endif %}
       </ul>
-    </div>
+    </nav>
   </div>
-</nav>
+</header>

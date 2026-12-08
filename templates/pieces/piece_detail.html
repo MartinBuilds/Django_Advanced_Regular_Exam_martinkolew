@@ -6,20 +6,29 @@
   <section class="panel">
     <h1>{{ piece.title }}</h1>
     {% if piece.photo %}
-      <img class="piece-photo mb-3" src="{{ piece.photo.url }}" alt="{{ piece.title }}">
+      <img class="piece-photo" src="{{ piece.photo.url }}" alt="{{ piece.title }}">
     {% endif %}
-    <p>{{ piece.clay.name }} · {{ piece.studio.name }}</p>
-    <p>
-      {% for glaze in piece.glazes.all %}
-        <a href="{{ glaze.get_absolute_url }}">{{ glaze.name }}</a>{% if not forloop.last %}, {% endif %}
-      {% empty %}
-        No glaze listed.
-      {% endfor %}
-    </p>
-    <p>{{ piece.notes|linebreaksbr }}</p>
+    <dl class="meta">
+      <div><dt>Clay</dt><dd>{{ piece.clay.name }}</dd></div>
+      <div><dt>Studio</dt><dd>{{ piece.studio.name }}</dd></div>
+      <div>
+        <dt>Glaze</dt>
+        <dd>
+          {% for glaze in piece.glazes.all %}
+            <a href="{{ glaze.get_absolute_url }}">{{ glaze.name }}</a>{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            No glaze listed.
+          {% endfor %}
+        </dd>
+      </div>
+      <div><dt>Status</dt><dd><span class="pill pill-{{ piece.status }}">{{ piece.get_status_display }}</span></dd></div>
+    </dl>
+    {% if piece.notes %}<p>{{ piece.notes|linebreaksbr }}</p>{% endif %}
     {% if user.is_authenticated and piece.owner_id == user.id %}
-      <a class="btn btn-clay" href="{% url 'piece_update' piece.slug %}">Edit</a>
-      <a class="btn btn-outline-danger" href="{% url 'piece_delete' piece.slug %}">Delete</a>
+      <div class="sheet-actions">
+        <a class="btn btn-clay" href="{% url 'piece_update' piece.slug %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'piece_delete' piece.slug %}">Delete</a>
+      </div>
     {% endif %}
   </section>
 {% endblock %}

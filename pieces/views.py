@@ -67,7 +67,7 @@ class MyPiecesView(LoginRequiredMixin, ListView):
     context_object_name = 'pieces'
 
     def get_queryset(self):
-        return Piece.objects.filter(owner=self.request.user).select_related('clay')
+        return Piece.objects.filter(owner=self.request.user).select_related('clay', 'studio')
 
 
 class PieceCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):

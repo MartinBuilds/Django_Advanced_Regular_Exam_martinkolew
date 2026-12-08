@@ -5,11 +5,17 @@
 {% block content %}
   <section class="panel">
     <h1>{{ glaze.name }}</h1>
-    <p>{{ glaze.color }} · {{ glaze.get_finish_display }}{% if glaze.food_safe %} · Food safe{% endif %}</p>
+    <dl class="meta">
+      <div><dt>Colour</dt><dd>{{ glaze.color }}</dd></div>
+      <div><dt>Finish</dt><dd>{{ glaze.get_finish_display }}</dd></div>
+      <div><dt>Food safe</dt><dd>{% if glaze.food_safe %}Yes{% else %}No{% endif %}</dd></div>
+    </dl>
     <p>{{ glaze.description|linebreaksbr }}</p>
     {% if user.is_authenticated and glaze.created_by_id == user.id %}
-      <a class="btn btn-clay" href="{% url 'glaze_update' glaze.slug %}">Edit</a>
-      <a class="btn btn-outline-danger" href="{% url 'glaze_delete' glaze.slug %}">Delete</a>
+      <div class="sheet-actions">
+        <a class="btn btn-clay" href="{% url 'glaze_update' glaze.slug %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'glaze_delete' glaze.slug %}">Delete</a>
+      </div>
     {% endif %}
   </section>
 {% endblock %}
